@@ -51,7 +51,7 @@ jobs:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       # Runs the SBCL test suite (checks.default), the treefmt formatting gate
-      # (checks.formatting), and the mkdocs --strict build (checks.docs).
+      # (checks.formatting), and the orgsite build (checks.docs).
       # Add `--all-systems` only when the flake declares more than one system.
       - name: Check flake
         run: nix flake check --print-build-logs

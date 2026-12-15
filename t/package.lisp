@@ -1,6 +1,6 @@
 ;;;; t/package.lisp -- the package every file in the suite is read into.
 ;;;;
-;;;; Named package.lisp, not support.lisp: CODING_STANDARD.md exempts
+;;;; Named package.lisp, not support.lisp: CODING_STANDARD.org exempts
 ;;;; package.lisp and suite.lisp from the <source>-test.lisp rule because they
 ;;;; are manifests, and that is all this file is. The shared fixtures and
 ;;;; assertions it used to sit beside live in t/support/.

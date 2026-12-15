@@ -3,7 +3,7 @@
 ;;;;     sbcl --script run-coverage.lisp [report-directory]
 ;;;;
 ;;;; Mirrors run-tests.lisp's role as the one org-wide answer to "how do I
-;;;; run this without Nix?" (see PACKAGE_STANDARD.md); flake.nix's
+;;;; run this without Nix?" (see PACKAGE_STANDARD.org); flake.nix's
 ;;;; checks.coverage invokes exactly this script so the local command and the
 ;;;; CI gate cannot drift apart.
 ;;;;

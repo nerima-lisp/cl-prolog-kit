@@ -1,0 +1,29 @@
+#+TITLE: cl-prolog-kit
+#+DESCRIPTION: A small, dependency-free Prolog engine for Common Lisp — macro-first rule definition, CPS proof search, and a compact, extensible builtin set.
+#+SITE_URL: https://nerima-lisp.github.io/cl-prolog-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-prolog-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/first-program.org][Your First Program]]
+  - [[file:src/guide/querying.org][Querying]]
+  - [[file:src/guide/rule-dsl.org][Rule DSL]]
+  - [[file:src/guide/builtin-goals.org][Builtin Goals]]
+  - [[file:src/guide/arithmetic.org][Arithmetic and Comparison]]
+  - [[file:src/guide/dcg.org][DCG Grammars]]
+  - [[file:src/guide/extending.org][Extending the Engine]]
+  - [[file:src/guide/cookbook.org][Cookbook]]
+  - [[file:src/guide/examples.org][Examples]]
+  - [[file:src/guide/troubleshooting.org][Troubleshooting]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/semantics.org][Semantics]]
+  - [[file:src/reference/conditions.org][Conditions and Errors]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+  - [[file:src/reference/parser-limits.org][Parser Resource Limits]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/callgraph.org][Call Graph Analysis]]
+  - [[file:src/reference/benchmarks.org][Benchmarks]]
+- Project
+  - [[file:src/project/development.org][Development]]

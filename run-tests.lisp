@@ -2,7 +2,7 @@
 ;;;;
 ;;;;     sbcl --script run-tests.lisp
 ;;;;
-;;;; PACKAGE_STANDARD.md puts this file at the repository root in every
+;;;; PACKAGE_STANDARD.org puts this file at the repository root in every
 ;;;; nerima-lisp package, so "how do I run the tests without Nix?" has one
 ;;;; answer org-wide. flake.nix's checks.default invokes exactly this script,
 ;;;; which is what keeps the local command and the CI gate from drifting.

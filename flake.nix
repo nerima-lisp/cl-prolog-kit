@@ -6,7 +6,7 @@
 
     # The org flake preset. Everything this file used to spell out by hand --
     # the `:version` extraction out of the .asd, `forAllSystems`, the treefmt
-    # eval wired to both `formatter` and `checks.formatting`, the mkdocs
+    # eval wired to both `formatter` and `checks.formatting`, the docs
     # package plus its check, the run-tests.lisp gate, the source filter, the
     # devShell -- is the single `mkPackageFlake` call below.
     #
@@ -20,7 +20,13 @@
     # extras: under v0.3.0 this file had to replace `devShells.default`
     # outright to get cl-weave into `nix develop`.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -56,6 +62,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       paredit-cli,
       treefmt-nix,
@@ -66,7 +73,7 @@
       # -- comes from this one list, so leaving aarch64-darwin out takes `nix
       # build` and `nix develop` off the development machine as well. That trade
       # was made on 2026-08-01 and reverted on 2026-08-02; aarch64-darwin carries
-      # no CI gate, which PACKAGE_STANDARD.md's "systems" section accepts
+      # no CI gate, which PACKAGE_STANDARD.org's "systems" section accepts
       # explicitly. aarch64-linux and x86_64-darwin are nobody's verification and
       # are not declared.
       systems = [
@@ -192,7 +199,7 @@
       # was wrong in both directions.
       #
       # Too permissive: it named six artifact suffixes and so could not name
-      # the next artifact directory a tool invents. `mkdocs build`'s `site/`,
+      # the next artifact directory a tool invents. The generated `site/`,
       # and the agent-tooling directories this tree accumulates, are all
       # things `lib.cleanSourceFilter` keeps, so a local docs or tooling run
       # changed the source hash and invalidated every build.
@@ -251,13 +258,8 @@
       timeoutSeconds = 600;
       killAfterSeconds = 30;
 
-      # docs/mkdocs.yml + docs/src/, built with `--strict` so a broken link or
-      # a page missing from the nav is a build failure. `checks.docs`
-      # additionally asserts the site is non-empty, which catches a --strict
-      # build that succeeded while producing nothing -- and keeps such a break
-      # inside a pull request instead of surfacing in the Pages deploy.
-      # Material for MkDocs bundles all of its assets, so this builds offline.
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       # ONE treefmt evaluation drives `nix fmt` and `checks.formatting`, so
       # formatting inside the dev shell cannot disagree with the gate.
@@ -281,7 +283,7 @@
         ctx:
         [
           self.formatter.${ctx.system}
-          ctx.pkgs.python3Packages.mkdocs-material
+          orgsite.packages.${ctx.system}.default
           cl-weave.packages.${ctx.system}.default
         ]
         ++

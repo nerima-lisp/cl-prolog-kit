@@ -1,0 +1,78 @@
+#+TITLE: cl-prolog-kit
+[[https://github.com/nerima-lisp/cl-prolog-kit/actions/workflows/ci.yml][https://github.com/nerima-lisp/cl-prolog-kit/actions/workflows/ci.yml/badge.svg?branch=main]] [[file:LICENSE][https://img.shields.io/badge/License-MIT-blue.svg]] [[https://nerima-lisp.github.io/cl-prolog-kit/][https://img.shields.io/badge/docs-orgsite-0a7a5a]]
+
+A small, dependency-free Prolog engine for Common Lisp. Rulebases are plain data, proof search is continuation-passing, and the builtin goal set is extensible. The public package is =cl-prolog-kit=.
+
+* Quick Start
+#+begin_src lisp
+(require :asdf)
+(asdf:load-asd (truename "cl-prolog-kit.asd")) ; run from the repository root
+(asdf:load-system :cl-prolog-kit)
+
+(in-package #:cl-prolog-kit)
+
+(define-rulebase *family*
+  ((parent tom bob))
+  ((parent bob alice))
+  ((ancestor ?x ?y) (parent ?x ?y))
+  ((ancestor ?x ?y) (parent ?x ?z) (ancestor ?z ?y)))
+
+(query-prolog *family* '(ancestor tom ?who))
+;; => (((?WHO . BOB)) ((?WHO . ALICE)))
+#+end_src
+
+Prolog source text works too:
+
+#+begin_src lisp
+(query-prolog (consult-prolog #p"family.pl") (read-prolog-term "ancestor(tom, Who)"))
+#+end_src
+
+A rulebase is owned by one thread at a time, because even read-only queries update its internal caches, and the library takes no locks. To query the same knowledge from another thread, call =(rulebase-snapshot rulebase)= in the owning thread and pass the snapshot to the other thread. See [[https://nerima-lisp.github.io/cl-prolog-kit/reference/api/#threads][Threads]] in the API reference.
+
+Terms the library returns (solution bindings, raw environments, and =rulebase-visible-clauses=) share structure, strings included, with the clauses the rulebase stores. Treat them as read-only, and copy a term, strings included, before modifying it. See [[https://nerima-lisp.github.io/cl-prolog-kit/reference/api/#ownership-of-returned-terms][Ownership of Returned Terms]].
+
+* Install
+cl-prolog-kit is not on Quicklisp. Clone it and load its ASDF definition, or put the checkout on your [[https://asdf.common-lisp.dev/asdf.html#Configuring-ASDF][ASDF source registry]]:
+
+#+begin_src sh
+git clone https://github.com/nerima-lisp/cl-prolog-kit.git
+#+end_src
+
+With Nix, =nix run github:nerima-lisp/cl-prolog-kit= runs the regression suite, and as a flake input:
+
+#+begin_src nix
+# flake.nix
+inputs.cl-prolog-kit = {
+  url = "github:nerima-lisp/cl-prolog-kit/v1.7.0";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+#+end_src
+
+Note the pinned tag. A bare =github:nerima-lisp/cl-prolog-kit= follows this repository's default branch, so a push here would break your build without warning.
+
+* Documentation
+Full documentation is published at [[https://nerima-lisp.github.io/cl-prolog-kit/]]. The source for that site lives in [[file:docs/src/]].
+
+- [[https://nerima-lisp.github.io/cl-prolog-kit/getting-started/][Getting Started]]
+- [[https://nerima-lisp.github.io/cl-prolog-kit/guide/first-program/][Your First Program]]
+- [[https://nerima-lisp.github.io/cl-prolog-kit/reference/api/][API Reference]]
+- [[https://nerima-lisp.github.io/cl-prolog-kit/reference/architecture/][Architecture]]
+
+* Development
+#+begin_src sh
+nix develop          # SBCL with CL_SOURCE_REGISTRY already set
+nix run .#test       # run the test suite
+nix flake check      # tests + formatting + docs, the same gate CI uses
+nix fmt              # format Nix sources (treefmt)
+#+end_src
+
+Tests live in =t/= and =callgraph/test/= and run under [[https://github.com/nerima-lisp/cl-weave][cl-weave]], the org's test framework. Without Nix, =sbcl --script run-tests.lisp= runs both suites, provided cl-weave is on =CL_SOURCE_REGISTRY=.
+
+* Contributing
+See the org-wide [[https://github.com/nerima-lisp/.github/blob/main/CONTRIBUTING.md][CONTRIBUTING]] guide and the [[https://github.com/nerima-lisp/.github/blob/main/PACKAGE_STANDARD.org][package standard]]. Release history is in the [[https://github.com/nerima-lisp/cl-prolog-kit/releases][releases]].
+
+* Support
+See [[https://github.com/nerima-lisp/.github/blob/main/SUPPORT.md][SUPPORT]].
+
+* License
+MIT — see [[file:LICENSE]].

@@ -1,6 +1,6 @@
 ;;;; src/package-weave.lisp
 ;;;;
-;;;; Not folded into src/package.lisp, which CODING_STANDARD.md otherwise makes
+;;;; Not folded into src/package.lisp, which CODING_STANDARD.org otherwise makes
 ;;;; the single home for defpackage forms. CL-PROLOG-KIT/WEAVE belongs to the
 ;;;; cl-prolog-kit/weave system, which exists only so the test suite can depend on
 ;;;; cl-weave without the engine doing so -- "dependency-free" is a claim the
