@@ -112,6 +112,7 @@
             runtimeInputs = [ clWeaveCli ];
             text = ''
               export CL_SOURCE_REGISTRY="${clWeaveCli}/share/common-lisp/source//:${ctx.src}//:''${CL_SOURCE_REGISTRY:-}"
+              export CL_PROLOG_KIT_TEST_SBCL="${testSbcl ctx}"
               exec cl-weave run cl-prolog-kit/test --system cl-prolog-kit/callgraph/test "$@"
             '';
           };
